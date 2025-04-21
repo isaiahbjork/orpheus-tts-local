@@ -23,18 +23,27 @@ A lightweight client for running [Orpheus TTS](https://huggingface.co/canopylabs
    ```
 6. Run the script:
    ```
+   # Using a text string:
    python gguf_orpheus.py --text "Hello, this is a test" --voice tara
+
+   # Or load text from a file:
+   python gguf_orpheus.py --text-file path/to/your_text.txt --voice tara
    ```
 
 ## Usage
 
 ```
-python gguf_orpheus.py --text "Your text here" --voice tara --output "output.wav"
+python gguf_orpheus.py \
+  [--text "Your text here"] \
+  [--text-file "path/to/file.txt"] \
+  --voice tara \
+  --output "output.wav"
 ```
 
 ### Options
 
 - `--text`: The text to convert to speech
+- `--text-file`: Path to a UTF-8 text file whose contents will be synthesized
 - `--voice`: The voice to use (default: tara)
 - `--output`: Output WAV file path (default: auto-generated filename)
 - `--list-voices`: Show available voices
